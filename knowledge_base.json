@@ -1,0 +1,281 @@
+{
+  "entries": [
+    {
+      "answer": "HPE Alletra Storage MP X10000 是軟體定義、橫向擴充（scale-out）的非結構化資料系統，提供高效能物件儲存與檔案儲存服務，定位是主動式資料湖、數位典藏、現代資料保護，以及 AI / RAG / LLM 的智慧儲存。透過 HPE GreenLake / Data Services Cloud Console 統一管理。",
+      "id": "x10000-overview",
+      "keywords": [
+        "是什麼",
+        "介紹",
+        "overview",
+        "定位"
+      ],
+      "question": "HPE Alletra Storage MP X10000 是什麼？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）Overview"
+    },
+    {
+      "answer": "X10000 支援 S3 相容物件儲存，以及原生命名空間 NFSv4.1 檔案系統。沒有 SMB，也沒有 FC / iSCSI 區塊儲存——區塊是 B10000 的範圍。NFS 是 Release 4 / OS v2.0 起才有的原生功能，舊版本沒有 NFS 目標。",
+      "id": "x10000-protocols",
+      "keywords": [
+        "S3",
+        "物件",
+        "NFS",
+        "協定",
+        "protocol",
+        "檔案",
+        "SMB",
+        "FC",
+        "iSCSI"
+      ],
+      "question": "X10000 支援哪些協定？有 SMB / FC / iSCSI 嗎？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）What's new：Native-namespace NFSv4.1"
+    },
+    {
+      "answer": "單一叢集最多 16 個控制器節點、16 個 JBOF 擴充櫃，最大 raw 23,592.96 TB（約 23.5 PB），最大 effective 35,106.32 TB（2:1 compaction、triple-parity 20+3+1 條件下）。起跳容量 35 TB，最少 3 個控制器節點；controller chassis 2–8 台，每節點 64-core CPU、512 GB RAM。容量與效能可獨立擴充。",
+      "id": "x10000-scale",
+      "keywords": [
+        "擴充",
+        "節點",
+        "node",
+        "規模",
+        "scale",
+        "JBOF",
+        "容量",
+        "最大容量",
+        "PB",
+        "最多",
+        "多大",
+        "擴到"
+      ],
+      "question": "X10000 最多可以擴到多大？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）What's new / Overview"
+    },
+    {
+      "answer": "以 2U 機箱為 building block，每個機箱可裝 1–2 個儲存控制器節點，或 24 顆高效能 NVMe SSD（JBOF 須全滿 24 顆，最多 384 顆）。QuickSpecs ver. 12 列的 NVMe SFF SSD：TLC 3.84 / 7.68 / 15.36 / 30.72 TB；QLC 15.36 / 30.72 / 61.44 TB。TLC 與 QLC 同一叢集不可混用。註：2026 年 12 月 data sheet 仍列 1.92 TB TLC，訂購時以 QuickSpecs / OCA 為準。",
+      "id": "x10000-hardware",
+      "keywords": [
+        "硬體",
+        "機箱",
+        "chassis",
+        "2U",
+        "控制器",
+        "controller",
+        "SSD",
+        "硬碟",
+        "TLC",
+        "QLC"
+      ],
+      "question": "X10000 的硬體長什麼樣子？用什麼硬碟？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）Hardware；X10250 Datasheet"
+    },
+    {
+      "answer": "前端主機埠每節點為 100 GbE 2/4 埠，或 10/25 GbE 4/8 埠；後端每節點 2 張雙埠 100 GbE。另有高效能 400 GbE 交換器 bundle 可選。支援 RDMA（物件與檔案工作負載）與 NVIDIA GPUDirect。所有儲存控制器必須使用相同的主機埠配置，不可混用 100 GbE 與 10/25 GbE。",
+      "id": "x10000-network",
+      "keywords": [
+        "網路",
+        "100G",
+        "400G",
+        "GbE",
+        "RDMA",
+        "GPUDirect",
+        "頻寬",
+        "host port"
+      ],
+      "question": "X10000 的網路介面有哪些？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）What's new / Hardware"
+    },
+    {
+      "answer": "Data Intelligence Node（DIN）是 X10000 的資料智慧節點，內建、inline 的資料智慧服務，會自動為物件與檔案加上自訂 metadata，並抽取向量 embeddings，讓資料直接可供 RAG、LLM 與分析管線使用，不必先把資料複製到別處再處理。規格有 Gen11（S6V65A）與 Gen12 高效能版（S7V58A）兩種，最多 3 個節點，詳見 DIN SKU 條目。",
+      "id": "din-overview",
+      "keywords": [
+        "Data Intelligence Node",
+        "DIN",
+        "資料智慧",
+        "data intelligence",
+        "節點"
+      ],
+      "question": "Data Intelligence Node 是什麼？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）Data intelligence to enhance AI and analytics"
+    },
+    {
+      "answer": "X10000 內建資料智慧服務：自動 metadata enrichment + 自動抽取向量 embeddings，支援即時 RAG pipeline。加上 RDMA / NVIDIA GPUDirect for objects 的資料路徑，以及 NVIDIA-Certified Storage（object-based, Foundation level）驗證，目標是縮短 time to first byte 與 time to first inference。",
+      "id": "din-rag",
+      "keywords": [
+        "RAG",
+        "向量",
+        "embedding",
+        "LLM",
+        "metadata",
+        "詮釋資料",
+        "AI"
+      ],
+      "question": "X10000 怎麼幫 AI / RAG 加速？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）；X10250 Datasheet"
+    },
+    {
+      "answer": "支援雙向（Active/Active）bucket-level 複寫、Object Lock、物件版本管理（versioning）、inline 資料縮減與 erasure coding。選配的 Data Protection Accelerator（DPA）節點以 StoreOnce Gen 5 為基礎，最多可加 8 個（capacity-aligned 上限 4 個、performance-aligned 上限 8 個），每台 8×15.36 TB SSD、92 TB cache、8×25 GbE，最大 usable backup 9 PB。備份軟體相容性請查 SPOCK。",
+      "id": "x10000-data-services",
+      "keywords": [
+        "複寫",
+        "replication",
+        "Object Lock",
+        "版本",
+        "versioning",
+        "備份",
+        "保護",
+        "erasure coding",
+        "資料保護",
+        "DPA",
+        "Data Protection Accelerator",
+        "9 PB",
+        "加速器"
+      ],
+      "question": "X10000 有哪些資料保護功能？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）What's new / Hardware"
+    },
+    {
+      "answer": "透過 HPE GreenLake / Data Services Cloud Console 管理，可在單一介面管理 HPE 的 block、file、object 服務。另有 HPE Alletra Storage MP Disconnected for X10000，給連網受限的環境使用。",
+      "id": "x10000-management",
+      "keywords": [
+        "管理",
+        "GreenLake",
+        "DSCC",
+        "Console",
+        "Disconnected",
+        "管理介面"
+      ],
+      "question": "X10000 怎麼管理？沒有網路也能用嗎？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）What's new / Overview"
+    },
+    {
+      "answer": "合規首選：獨立 Linux 遷移主機同時掛載 Synology NFS 與 X10000 NFSv4.1，用 rsync -avHAX --numeric-ids 做種子複製、多次增量、來源唯讀後最終差量、checksum 驗證再切換。Synology 的 Migration Assistant / Hyper Backup / Shared Folder Sync 只支援 Synology 對 Synology，不能直接遷到 X10000。目標 X10000 須為支援 NFS 的版本（Release 4 / OS v2.0 起）。",
+      "id": "x10000-nfs-migration",
+      "keywords": [
+        "Synology",
+        "遷移",
+        "migration",
+        "移轉",
+        "NFS",
+        "rsync",
+        "搬資料"
+      ],
+      "question": "Synology NFS 上的資料怎麼搬到 X10000？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05，NFSv4.1）；Synology NFS 遷移指南（麻糬整理，2026-12-10）"
+    },
+    {
+      "answer": "查不到公開定價。X10000 以 Software and Support SaaS 訂閱授權計價，QuickSpecs ver. 12 列 1 年、6 年、7 年方案，實際價格依配置、容量與授權而定，請以 HPE 正式報價為準，我不給假數字。註：100% Data Availability Guarantee 另要求 SaaS 至少 3 年期，不要與訂閱方案年限混為一談。",
+      "id": "x10000-pricing",
+      "keywords": [
+        "價格",
+        "報價",
+        "price",
+        "多少錢",
+        "cost",
+        "SKU",
+        "訂閱"
+      ],
+      "question": "X10000 多少錢？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）What's new：Software and Support SaaS subscription SKUs"
+    },
+    {
+      "answer": "相容性請以 HPE SPOCK 文件為準，我這裡查不到即時完整的相容清單，不硬猜。已知 DPA 節點以 StoreOnce Catalyst 技術對接資料保護工作負載，X10000 本身也支援 S3 相容的物件介面。",
+      "id": "x10000-compat",
+      "keywords": [
+        "相容",
+        "SPOCK",
+        "支援",
+        "備份軟體",
+        "Veeam",
+        "相容性",
+        "compat"
+      ],
+      "question": "X10000 支援哪些備份軟體 / 主機？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）Hardware：SPOCK document should be consulted"
+    },
+    {
+      "answer": "Context Graph 是 X10000 資料智慧功能，HPE 2026-12-01 官方新聞稿公布測試結果：相較 similarity search，最多減少 88% tokens、降低 77% hosted-model 推論成本、正確答案最多多 19%（HPE 測試，實際依資料集與模型而定）。新聞稿寫 X10000 enhancements 於 Q1 2027 推出；2027 年 1 月 early access、依 bucket 啟用是媒體報導，新聞稿原文沒有這樣寫。對客戶承諾時請以 Q1 2027 為準。",
+      "id": "context-graph",
+      "keywords": [
+        "Context Graph",
+        "context",
+        "知識圖譜",
+        "graph"
+      ],
+      "question": "Context Graph 是什麼？現在可以用嗎？",
+      "source": "HPE 官方新聞稿 2026-12-01：HPE advances agentic AI with NVIDIA（Context Graph 測試數字與 Q1 2027 時程）；early access Jan 2027 為媒體報導"
+    },
+    {
+      "answer": "同一個 Alletra Storage MP 硬體平台，兩個定位：X10000 是非結構化資料（S3 物件 + NFS 檔案），給資料湖、AI、資料保護；B10000 是區塊 + 檔案，給資料庫等結構化工作負載（FC / iSCSI / NVMe）。兩者都由 GreenLake / DSCC 統一管理。",
+      "id": "x10000-vs-b10000",
+      "keywords": [
+        "B10000",
+        "差別",
+        "比較",
+        "vs",
+        "區塊",
+        "block"
+      ],
+      "question": "X10000 和 B10000 差在哪？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs, ver. 12（2026-10-05）Overview"
+    },
+    {
+      "answer": "兩種 SKU：S6V65A 是 Gen11 版，ProLiant DL380 Gen11（2U）配 2 張 NVIDIA L40S；S7V58A 是 Gen12 高效能版，ProLiant DL380a Gen12（4U）可配 2 / 4 / 6 / 8 張 NVIDIA RTX PRO 6000 / 6000D。每套 X10000 可配 0–3 個 DIN，單節點或三節點叢集；三節點須同 server、同 GPU 型號、同軟體版本，Gen11 與 Gen12 不可混用。DIN 軟體與支援 SaaS 依 metadata / vector 容量另行訂購，配置時在 OCA 確認。",
+      "id": "din-sku",
+      "keywords": [
+        "S6V65A",
+        "S7V58A",
+        "SKU",
+        "GPU",
+        "L40S",
+        "RTX PRO 6000",
+        "Gen11",
+        "Gen12",
+        "DL380",
+        "幾台",
+        "最多幾台",
+        "DIN 規格"
+      ],
+      "question": "Data Intelligence Node 有哪幾種？SKU / GPU / 最多幾台？",
+      "source": "HPE Alletra Storage MP X10000 QuickSpecs a50009215enw, ver. 12（2026-10-05） Section 11：Data Intelligence Node"
+    },
+    {
+      "answer": "標準權益、免註冊申請。資格：有效的 Tech Care Essential 以上支援 + SaaS 訂閱至少 3 年期、DSCC 連線 call home（或手動上傳 log）、critical/recommended 更新 30 天內完成、問題 30 天內修復、停機事件 7 天內開 support case。限制：僅前 3 年，credit 上限為硬體估值 15%、每套最多 3 張、3 年內用於未來 X10000 投資；外部事件、客戶造成、非正式環境（PoC/demo）、第三方與不支援主機等不在範圍。",
+      "id": "x10000-availability-guarantee",
+      "keywords": [
+        "100%",
+        "availability",
+        "guarantee",
+        "保證",
+        "可用性",
+        "credit",
+        "Tech Care"
+      ],
+      "question": "X10000 的 100% Data Availability Guarantee 有什麼資格與限制？",
+      "source": "HPE Alletra Storage MP X10000 100% Data Availability Guarantee, a00159326ENW（2026）"
+    },
+    {
+      "answer": "Installation and Startup Service 包含硬體/軟體安裝、DIN 叢集部署與初始化、建立 test bucket 與 S3 使用者設定檔（非正式資料）、在 DIN 建立 test collection 示範 RAG、遠端支援/監控設定與驗證（IVT），以及當天最多 1 小時客戶 orientation。不含資料遷移到新節點、載入或處理客戶資料、效能測試與第三方整合。",
+      "id": "din-installation",
+      "keywords": [
+        "安裝",
+        "installation",
+        "startup",
+        "部署",
+        "服務",
+        "test bucket",
+        "orientation"
+      ],
+      "question": "Data Intelligence Node 安裝服務包含什麼？",
+      "source": "HPE Data Intelligence Node Installation and Startup Service datasheet, A50014771ENW Rev. 1"
+    }
+  ],
+  "fallback": "這個我查不到。我的知識庫目前只收 X10000 + Data Intelligence Node 的官方文件內容，而且不硬猜。你可以換個問法（例如問容量、協定、RAG、遷移），或是把問題留給我，我再去查官方文件補進來。報價與相容性請以 HPE 正式報價 / SPOCK 為準。",
+  "meta": {
+    "language": "zh-Hant",
+    "name": "HPE Alletra Storage MP X10000 + Data Intelligence Node 規格查詢知識庫（原型）",
+    "policy": "只收錄 HPE 官方文件可驗證的內容。查不到就說查不到，不硬猜。報價、相容性以 HPE 報價 / SPOCK 為準。",
+    "primary_source": "HPE Alletra Storage MP X10000 QuickSpecs (a50009215enw, ver. 12, 2026-10-05)",
+    "primary_source_url": "https://www.hpe.com/psnow/downloadDoc/HPE Alletra Storage MP X10000 QuickSpecs-a50009215enw.pdf?id=a50009215enw.pdf&isFutureVersion=true&ver=12",
+    "updated": "2026-12-12",
+    "version": "0.2"
+  }
+}
