@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+HPE Alletra Storage MP X10000 Data sheet PSN1014847482WWEN, December 2026.
+What's new: first object platform NVIDIA-Certified Storage Foundation; 2x performance/capacity, up to 16 nodes/16 JBOFs; RDMA for objects and file, GPUDirect for objects; new DIN based on ProLiant DL380a Gen12 available; Made in Saudi SKUs.
+Specs: capacity up to 1474 TB/enclosure, up to 23.6 PB/solution; TLC 1.92/3.84/7.68/15.36/30.72 TB, QLC 15.36/30.72/61.44 TB; cache 512GB/controller; 2U; 24 drives/enclosure up to 16 enclosures; host 10/25 or 100 Gbps Ethernet; min 35TB to >16PB (features text); triple-parity+ RAID; 1-year parts-only warranty.
+Note discrepancy: data sheet lists 1.92TB TLC, QuickSpecs v12 JBOF TLC starts 3.84TB - QuickSpecs governs ordering.

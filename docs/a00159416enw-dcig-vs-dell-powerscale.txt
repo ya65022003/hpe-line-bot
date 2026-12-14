@@ -1,0 +1,6 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+DCIG Competitive Intelligence Report: HPE Alletra Storage MP X10000 Competitive Differentiators Versus Dell PowerScale for AI Workloads, Jerome Wendt, copyright 2026, ver=1 in URL.
+X10000 native NFS+S3 without mapping object onto file system; DIN enriches data, generates vector embeddings, prepares datasets at ingest; built-in MCP server for AI agents; RDMA, GPU Direct Storage, log-structured KV; up to 20x faster TTFT with RDMA+KV cache offload.
+Use for competitive talk track; verify Dell claims against current Dell docs before customer use.

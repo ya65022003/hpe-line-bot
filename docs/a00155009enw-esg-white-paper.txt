@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+ESG White Paper: HPE Alletra Storage MP X10000 - A Highly Scalable Storage Architecture for Unstructured Data With Integrated Data Intelligence. Scott Sinclair, Monya Keane, Enterprise Strategy Group, November 2025, commissioned by HPE.
+Contents: AI transforms storage, private AI data pipeline, architecting unstructured storage, HPE vision/X10000, integrated data intelligence and agentic AI, MCP, benefits, conclusion.
+Key: embedded data intelligence increases access efficiency/accuracy, time-to-value/time-to-first-inference; object support and file with next software release (as of Nov 2025); integrated engine simplifies metadata application. Modular disaggregated building blocks, independent capacity/performance scaling.
+Note: dated Nov 2025, pre-dates file GA and Gen12 DIN details - use QuickSpecs v12 for specs.

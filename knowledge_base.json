@@ -232,7 +232,15 @@
         "DL380",
         "幾台",
         "最多幾台",
-        "DIN 規格"
+        "DIN 規格",
+        "DIN",
+        "幾個",
+        "數量",
+        "上限",
+        "接幾",
+        "配幾",
+        "最多幾個",
+        "可以接"
       ],
       "question": "Data Intelligence Node 有哪幾種？SKU / GPU / 最多幾台？",
       "source": "HPE Alletra Storage MP X10000 QuickSpecs a50009215enw, ver. 12（2026-10-05） Section 11：Data Intelligence Node"

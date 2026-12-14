@@ -16,6 +16,7 @@ import hmac
 import json
 import logging
 import os
+import re
 from pathlib import Path
 
 import requests
@@ -32,6 +33,8 @@ FALLBACK = KB["fallback"]
 CHANNEL_SECRET = os.getenv("LINE_CHANNEL_SECRET", "").strip()
 CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
 REPLY_URL = "https://api.line.me/v2/bot/message/reply"
+PROFILE_URL = "https://api.line.me/v2/bot/profile/{}"
+_profile_cache = {}
 
 app = Flask(__name__)
 
@@ -94,6 +97,90 @@ def search(query: str):
     return best if best_score >= 3 else None
 
 
+# ---------- docs/ 文件搜尋（免費版：丟文件進來自己讀） ----------
+# 支援 PDF / Word / txt / md。啟動時讀取、切段，查詢時用
+# 中文雙字詞 + 英文單字做關鍵字比對，回最相關段落並標出處。
+# 只回文件原文，不生成、不亂編；搜不到就回查不到。
+
+DOCS_DIR = BASE / "docs"
+
+
+def _read_doc(path: Path) -> str:
+    suffix = path.suffix.lower()
+    try:
+        if suffix in (".txt", ".md"):
+            return path.read_text(encoding="utf-8", errors="ignore")
+        if suffix == ".pdf":
+            from pypdf import PdfReader
+            return "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
+        if suffix == ".docx":
+            import docx
+            return "\n".join(par.text for par in docx.Document(str(path)).paragraphs)
+    except Exception as exc:
+        log.warning("讀取文件失敗 %s: %s", path.name, exc)
+    return ""
+
+
+def _chunks(text: str, size: int = 600):
+    paras = [t.strip() for t in re.split(r"\n\s*\n", text) if t.strip()]
+    buf = ""
+    for para in paras:
+        if len(buf) + len(para) + 1 <= size:
+            buf = (buf + "\n" + para).strip()
+        else:
+            if buf:
+                yield buf
+            while len(para) > size:
+                yield para[:size]
+                para = para[size - 100:]
+            buf = para
+    if buf:
+        yield buf
+
+
+def _tokens(text: str):
+    text = text.lower()
+    toks = re.findall(r"[a-z0-9][a-z0-9._%+-]*", text)
+    han = re.findall(r"[\u4e00-\u9fff]+", text)
+    for run in han:
+        toks += [run[i:i + 2] for i in range(len(run) - 1)] or [run]
+    return toks
+
+
+def _load_docs():
+    chunks = []
+    if DOCS_DIR.is_dir():
+        for path in sorted(DOCS_DIR.iterdir()):
+            if path.name.lower() == "readme.md" or path.suffix.lower() not in (".txt", ".md", ".pdf", ".docx"):
+                continue
+            for chunk in _chunks(_read_doc(path)):
+                chunks.append({"file": path.name, "text": chunk,
+                               "tokens": set(_tokens(chunk))})
+    log.info("docs 索引完成：%d 段", len(chunks))
+    return chunks
+
+
+DOC_CHUNKS = _load_docs()
+
+
+def search_docs(query: str):
+    """回 (檔案名, 段落) 或 None。門檻避免硬湊不相關段落。"""
+    qtoks = set(_tokens(query))
+    # 問句虛詞不算命中
+    qtoks -= {"什麼", "多少", "可以", "怎麼", "如何", "有沒", "沒有", "是否", "請問", "一下"}
+    if not qtoks or not DOC_CHUNKS:
+        return None
+    best, best_score = None, 0
+    for chunk in DOC_CHUNKS:
+        score = len(qtoks & chunk["tokens"])
+        if score > best_score:
+            best, best_score = chunk, score
+    # 至少命中 2 個詞，且覆蓋查詢詞彙三成以上才回
+    if best and best_score >= 2 and best_score >= len(qtoks) * 0.3:
+        return best["file"], best["text"]
+    return None
+
+
 def format_answer(entry: dict) -> str:
     return (
         f"{entry['answer']}\n\n"
@@ -110,6 +197,28 @@ def help_text() -> str:
     lines.append("不在上面、或問到價格與相容性細節，我會說查不到，")
     lines.append("請以 HPE 正式報價 / SPOCK 為準。")
     return "\n".join(lines)
+
+
+def display_name(user_id: str) -> str:
+    """用 LINE Profile API 查顯示名稱，查不到就回 userId 前段。"""
+    if not user_id:
+        return "未知使用者"
+    if user_id in _profile_cache:
+        return _profile_cache[user_id]
+    name = user_id[:8] + "…"
+    if CHANNEL_ACCESS_TOKEN:
+        try:
+            resp = requests.get(
+                PROFILE_URL.format(user_id),
+                headers={"Authorization": f"Bearer {CHANNEL_ACCESS_TOKEN}"},
+                timeout=5,
+            )
+            if resp.status_code == 200:
+                name = resp.json().get("displayName") or name
+        except requests.RequestException:
+            pass
+    _profile_cache[user_id] = name
+    return name
 
 
 def reply_text(reply_token: str, text: str) -> None:
@@ -143,7 +252,7 @@ def verify_signature(body: bytes, signature: str) -> bool:
 
 @app.get("/")
 def health():
-    return {"status": "ok", "entries": len(ENTRIES)}
+    return {"status": "ok", "entries": len(ENTRIES), "doc_chunks": len(DOC_CHUNKS)}
 
 
 @app.post("/webhook")
@@ -160,20 +269,31 @@ def webhook():
         if not reply_token:
             continue
         etype = event.get("type")
+        user_id = (event.get("source") or {}).get("userId", "")
+        who = display_name(user_id)
         if etype == "follow":
+            log.info("新好友：%s (%s)", who, user_id)
             reply_text(reply_token, WELCOME)
         elif etype == "message" and event.get("message", {}).get("type") == "text":
             text = (event["message"].get("text") or "").strip()
             if text.lower() in ("幫助", "help", "說明", "選單", "hi", "hello", "你好"):
+                log.info("提問 [%s]：%s", who, text[:200])
                 reply_text(reply_token, help_text() if text not in ("hi", "hello", "你好") else WELCOME)
                 continue
             entry = search(text)
             if entry:
-                log.info("命中 %s：%s", entry["id"], text[:60])
+                log.info("提問 [%s] 命中 %s：%s", who, entry["id"], text[:200])
                 reply_text(reply_token, format_answer(entry))
             else:
-                log.info("未命中：%s", text[:60])
-                reply_text(reply_token, FALLBACK)
+                doc = search_docs(text)
+                if doc:
+                    log.info("提問 [%s] 文件命中 %s：%s", who, doc[0], text[:200])
+                    reply_text(reply_token,
+                               f"{doc[1]}\n\n📎 來源文件：{doc[0]}\n"
+                               "⚠️ 以上為文件原文段落，報價與相容性請以 HPE 正式報價 / SPOCK 為準。")
+                else:
+                    log.info("提問 [%s] 未命中：%s", who, text[:200])
+                    reply_text(reply_token, FALLBACK)
     return "OK"
 
 

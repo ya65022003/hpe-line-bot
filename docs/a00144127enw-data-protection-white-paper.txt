@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+Technical white paper: HPE Alletra Storage MP X10000 Redefining data protection for extremely fast restores - DPA node and Commvault, a00144127ENW Rev.1, 26 pages.
+Blueprint: Oracle RAC on B10000, Commvault Cloud Backup & Recovery, X10000 + DPA (StoreOnce Gen5), Aruba CX 8325-48Y8C 100GbE, ProLiant servers, GreenLake/DSCC.
+Test config: X10000 3-node cluster 1 drive enclosure 24 NVMe, 1 DPA node, B10000 2-node 32Gb FC. Configuration guidance, cheat sheet, backup/restore data flow, timeout settings, Commvault config, performance optimization.
+Note: check DPA node count/capacity against QuickSpecs v12 (max 8, 9PB/node) - this paper may predate revised DPA architecture.

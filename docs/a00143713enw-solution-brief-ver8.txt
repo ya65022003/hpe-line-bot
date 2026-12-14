@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+HPE Alletra Storage MP X10000 Solution Brief a00143713ENW Rev.6 (URL ver=8), copyright 2026.
+Unstructured data storage designed for AI. File+object platform, GreenLake management.
+DIN automatically enriches files and objects inline with metadata, native vectorization/indexing, MCP server for agents. Context graph organizes unstructured data by concepts/relationships for precise retrieval with fewer tokens.
+RDMA for S3 and file, up to 20x faster time to first token (Signal65 March 2026). NVIDIA Foundation certification. DPA up to 2.5 PB/hour backup throughput, 60x data reduction. Multi-site object replication incl. third-party AWS. 100% Data Availability Guarantee, 90-day satisfaction, 3X Data Reduction Guarantee for qualifying backup.

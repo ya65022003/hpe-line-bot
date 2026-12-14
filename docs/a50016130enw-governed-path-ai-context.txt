@@ -1,0 +1,8 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+Building a governed path from enterprise data to trusted AI context, Solution brief a50016130ENW (no Rev shown in extracted text).
+RAG freshness: measure time to retrieval-ready data from create/modify/delete/restrict until application reflects correctly; latency alone insufficient. Risks: separate copies, lifecycle/authorization drift, lineage.
+Architecture: X10000 scale-out object; DIN extracts/enriches metadata and vector embeddings closer to objects, updates on create/modify/delete, source text linked for attribution; Data Fabric governed access; GreenLake unified operations. Preserves existing embedding model/vector DB/ranking/app.
+HPE test evidence: 106M 2048-dim vectors, <47 min pipeline, ~17x faster index construction, ~8x faster total pipeline vs CPU baseline; terabyte-scale, Milvus 2.6, NVIDIA cuVS CAGRA, S3 over RDMA, single H100; index 20,440s to 1,210s, total 22,678s to 2,797s. Results vary; does not establish answer quality.
+Proof drill: baseline, lifecycle events, production load, repeat/document.

@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+HPE Alletra Storage MP X10000 eBook a00156679enw (no Rev shown), 19 pages per contents.
+Timeline: Release1 Nov 2024, Release2 Mar 2025, Release3 Apr 2026. Inline metadata intelligence, MCP agentic AI, independent scale, GreenLake.
+Data intelligence layer: enrichment, classification, embeddings, catalog, document lifecycle, similarity search. DIN inline scanning at ingest, metadata enrichment/vector embeddings for GenAI/RAG/analytics; data intelligence API + SDK for instant RAG; MCP server; SDK for NVIDIA AI Data Platform with RDMA.
+Architecture: log-structured KV store, 6x performance advantage claim, native file/object first-class, RDMA/GPU Direct up to 20x TTFT (Signal65), NVIDIA-Certified Storage Foundation for object.

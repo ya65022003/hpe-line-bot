@@ -1,0 +1,5 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+Brochure: Top 12 reasons to choose HPE Alletra Storage MP X10000, a00143971ENW Rev.5, copyright 2026.
+1 Infuse data with intelligence: DIN inline metadata enrichment, native vectorization/indexing, MCP server, context graph organize by concepts/relationships, fewer tokens. 2 Restore in flash 2.5PB/hr, 60:1. 3 Hybrid estate/Data Fabric, multi-site replication incl third-party S3. 4 AI performance 6x, RDMA, 20x TTFT Signal65 Mar 2026. 5 NVIDIA Foundation file+object. 6 Start 3 nodes scale. 7 Inline reduction/erasure coding. 8 FIPS, versioning, object lock, replication, encryption, external key manager. 9 Single all-NVMe tier. 10 GreenLake/Flex, Dedicated Platform disconnected. 11 Alletra MP common hardware block/file/object. 12 100% availability, 3X data reduction, 90-day satisfaction guarantees.

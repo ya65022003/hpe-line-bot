@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+Brochure: HPE Alletra Storage MP X10000 100% Data Availability Guarantee, a00159326ENW (no Rev shown), copyright 2026.
+Standard benefit, no registration/claim filing; qualified outage = application cannot access any single bucket or all its data. Credit for future platform investment.
+Requirements: active Tech Care Essential+ and SaaS subscription min 3-year term; DSCC connectivity/call home or manual logs; critical/recommended updates within 30 days; remediation within 30 days; support case within 7 days; timely/remote access. Disconnected eligible if calling home.
+Limitations: first 3 years; credit up to 15% of estimated hardware value, max 3 vouchers/array, redeem within 3 years on future X10000 investment; exclusions incl external events, customer-caused, non-production/PoC/demo, third-party, unsupported host (SPOCK), known defect fix not deployed.

@@ -1,0 +1,8 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+HPE Data Intelligence Node for HPE Alletra Storage MP X10000 Installation and Startup Service, A50014771ENW Rev.1, Lifecycle Services.
+Service: install hardware/software, deploy DIN cluster with customer IT storage admin. Planning, predelivery checklist, GreenLake access for X10000 initialization, cluster configuration discussion by application usage, initialization worksheet at Welcome Center (disconnected: technician brings software).
+Deployment: unpack/inspect, install hardware/upgrades, upgrade to latest DIN release, confirm OS version, initialize node, create test storage bucket + S3 user profiles with non-production data, create test collection on DIN and demonstrate RAG, verify OS/patches, configure remote support/monitoring.
+IVTs: test collection visibility with RAG pipeline, software/firmware versions, remote support operational. Customer orientation up to 1 hour same day, demonstrate collection creation.
+Exclusions include data migration to new node, loading/manipulating customer data, performance testing, third-party integration.

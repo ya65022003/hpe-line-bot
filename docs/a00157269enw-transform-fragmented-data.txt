@@ -1,0 +1,5 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+Article: Transform fragmented data into a unified foundation - B10000 and X10000, a00157269ENW (URL ver=2), copyright 2026.
+Unified data layer, identical hardware architecture, distinct software personalities for block/file/object, independent fractional scaling, GreenLake. X10000 rapid restore with DPA, direct S3 backup. Note article attributes 100% guarantee wording to B10000 in one section - use a00159326 for X10000 guarantee terms.

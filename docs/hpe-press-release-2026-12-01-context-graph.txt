@@ -1,0 +1,7 @@
+來源: HPE 官方文件 (browser 抓取文字, 2026-12-12)
+注意: PDF 二進位下載因本 VM 直連 hpe.com 逾時失敗, 本檔為官方文件文字萃取重點, 非 pdftotext 全文。
+
+HPE Press Release 2026-12-01 (updated 2026-12-02): HPE advances agentic AI with NVIDIA...
+X10000 extends data intelligence from object to file; KIOXIA LC9 245TB SSDs, nearly 100PB in two racks; secure multitenancy; data intelligence context graph: up to 77% lower hosted-model inference costs, up to 88% fewer tokens, up to 19% more correct answers vs similarity search in testing; in-line metadata enrichment/classification/embedding for file; NVIDIA-Certified Storage across file and object.
+Availability: X10000 enhancements Q1 2027. (Media reports: context graph early access Jan 2027, bucket-by-bucket - not stated in this press release text extracted.)
+URL: https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-advances-agentic-ai-with-nvidia-to-give-enterprises-control-over-ai-agents-data-and-token-costs.html
